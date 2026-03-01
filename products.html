@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>สินค้าทั้งหมด</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+
+body{
+    background:linear-gradient(135deg,#0f172a,#020617);
+    color:#e5e7eb;
+}
+
+.navbar{
+    background:#020617;
+    border-bottom:1px solid #1e293b;
+    box-shadow:0 4px 25px rgba(0,0,0,0.6);
+}
+
+.navbar .nav-link,
+.navbar .navbar-brand{
+    color:#f8fafc !important;
+    font-weight:600;
+}
+
+.navbar .nav-link:hover{
+    color:#22c55e !important;
+}
+
+.navbar .nav-link.active{
+    background:linear-gradient(90deg,#22c55e,#16a34a);
+    color:#020617 !important;
+    border-radius:10px;
+}
+
+.card{
+    background:#020617;
+    border:1px solid #1e293b;
+    border-radius:18px;
+    transition:0.25s;
+    color:#e5e7eb;
+    box-shadow:0 10px 30px rgba(0,0,0,0.6);
+}
+
+.card:hover{
+    transform:translateY(-8px);
+    border-color:#22c55e;
+    box-shadow:0 15px 40px rgba(34,197,94,0.25);
+}
+
+.card img{
+    height:220px;
+    object-fit:cover;
+    border-radius:18px 18px 0 0;
+}
+
+.footer{
+    background:#020617;
+    color:#94a3b8;
+    padding:25px;
+    border-top:1px solid #1e293b;
+}
+
+.input-group{
+    border-radius:30px;
+    overflow:hidden;
+    background:#020617;
+    border:1px solid #1e293b;
+}
+
+.input-group-text{
+    background:#020617;
+    border:none;
+    color:#22c55e;
+}
+
+.form-control{
+    border:none;
+    background:#020617;
+    color:#e5e7eb;
+}
+
+.form-control::placeholder{
+    color:#64748b;
+}
+
+.form-control:focus{
+    box-shadow:none;
+    background:#020617;
+    color:#e5e7eb;
+}
+
+.btn-primary{
+    background:linear-gradient(90deg,#22c55e,#16a34a);
+    border:none;
+    color:#020617;
+    border-radius:12px;
+    font-weight:700;
+}
+
+.btn-primary:hover{
+    background:linear-gradient(90deg,#4ade80,#22c55e);
+}
+
+.btn-success{
+    background:linear-gradient(90deg,#22c55e,#16a34a);
+    border:none;
+    color:#020617;
+}
+
+.btn-success:hover{
+    background:linear-gradient(90deg,#4ade80,#22c55e);
+}
+
+.btn-danger{
+    background:linear-gradient(90deg,#ef4444,#dc2626);
+    border:none;
+}
+
+.btn-danger:hover{
+    background:linear-gradient(90deg,#f87171,#ef4444);
+}
+
+.btn-outline-secondary{
+    border:1px solid #1e293b;
+    color:#e5e7eb;
+    background:#020617;
+    border-radius:10px;
+}
+
+.btn-outline-secondary:hover{
+    border-color:#22c55e;
+    color:#22c55e;
+}
+
+.modal-content{
+    background:#020617;
+    color:#e5e7eb;
+    border:1px solid #1e293b;
+    border-radius:18px;
+}
+
+.text-danger{
+    color:#22c55e !important;
+    font-weight:700;
+}
+
+.text-muted{
+    color:#94a3b8 !important;
+}
+
+.offcanvas{
+    background:#020617;
+    color:#e5e7eb;
+}
+
+#cart-count{
+    background:#ef4444 !important;
+}
+
+.border-bottom{
+    border-color:#1e293b !important;
+}
+
+h2{
+    color:#f8fafc;
+}
+
+</style>
+</head>
+
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">For Gym Bro</a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="menu">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">For Gym Bro</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="products.html">สินค้าทั้งหมด</a></li>
+                    <li class="nav-item"><a class="nav-link" href="status.html">ตรวจสอบสถานะ</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">ติดต่อแอดมิน</a></li>
+                </ul>
+
+                <ul class="navbar-nav align-items-center">
+
+
+                    <li class="nav-item me-3">
+                        <a class="nav-link" href="admin.html" title="จัดการสินค้า">
+                            <i class="bi bi-gear-fill fs-5"></i>
+                        </a>
+                    </li>
+
+
+                    <li class="nav-item">
+                        <a class="nav-link position-relative" data-bs-toggle="offcanvas" href="#cartCanvas">
+                            <i class="bi bi-cart3 fs-5"></i>
+                            <span id="cart-count"
+                                class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                                0
+                            </span>
+                        </a>
+                    </li>
+
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-5">
+
+        <div class="text-center mb-4">
+            <h2 class="fw-bold">สินค้าทั้งหมด</h2>
+            <p class="text-white">เลือกชมสินค้า</p>
+        </div>
+
+
+        <div class="row mb-4">
+            <div class="col-md-6 mx-auto">
+                <div class="input-group shadow-sm">
+                    <span class="input-group-text bg-white">
+                        <i class="bi bi-search"></i>
+                    </span>
+                    <input type="text" id="searchInput" class="form-control" placeholder="ค้นหาสินค้า..."
+                        onkeyup="searchProducts()">
+                </div>
+            </div>
+        </div>
+
+        <div class="row" id="product-list"></div>
+
+    </div>
+
+    <div class="footer text-center">
+       For Gym Bro
+    </div>
+
+
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="cartCanvas">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title">ตะกร้าสินค้า</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+        </div>
+
+        <div class="offcanvas-body">
+            <div id="cart-items"></div>
+            <hr>
+            <h6>รวมทั้งหมด: <span id="cart-total">฿0</span></h6>
+
+            <button class="btn btn-success w-100 mt-3" onclick="goCheckout()">
+                ชำระเงิน
+            </button>
+
+            <button class="btn btn-danger w-100 mt-2" onclick="clearCart()">
+                ล้างตะกร้า
+            </button>
+        </div>
+    </div>
+
+
+    <div class="modal fade" id="productModal" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalTitle"></h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body row">
+                    <div class="col-md-6 text-center">
+                        <img id="modalImage" class="img-fluid rounded">
+                    </div>
+
+                    <div class="col-md-6">
+                        <h4 class="text-danger fw-bold mb-2" id="modalPrice"></h4>
+                        <p id="modalDetail" class="text-muted"></p>
+
+                        <p class="fw-bold">
+                            สต๊อก: <span id="modalStock"></span>
+                        </p>
+
+
+                        <div class="input-group mb-3" style="width:140px;">
+                            <button class="btn btn-outline-secondary" onclick="decreaseQty()">−</button>
+                            <input type="text" id="buyQty" class="form-control text-center" value="1" readonly>
+                            <button class="btn btn-outline-secondary" onclick="increaseQty()">+</button>
+                        </div>
+
+                        <button id="addCartBtn" class="btn btn-primary w-100" onclick="addToCartFromModal()">
+                            <i class="bi bi-cart-plus"></i> เพิ่มลงตะกร้า
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        const API_URL = "http://localhost/SHOP/api.php";
+        let productsData = [];
+        let selectedProductId = null;
+        let currentStock = 0;
+
+        fetch(API_URL)
+            .then(res => res.json())
+            .then(data => {
+                productsData = data;
+                renderProducts(productsData);
+            });
+
+
+        function renderProducts(data) {
+            let html = "";
+
+            if (data.length === 0) {
+                html = `<div class="col-12 text-center text-muted">
+                ไม่พบสินค้าที่ค้นหา
+                </div>`;
+            }
+
+            data.forEach(product => {
+                html += `
+        <div class="col-md-4 col-lg-3 mb-4">
+            <div class="card shadow-sm text-center h-100"
+                 style="cursor:pointer"
+                 onclick="openProductModal(${product.id})">
+                <img src="${product.image}" class="card-img-top">
+                <div class="card-body d-flex flex-column">
+                    <h6 class="fw-bold">${product.name}</h6>
+                    <p class="text-danger fw-bold mt-auto">
+                        ฿${Number(product.price).toLocaleString()}
+                    </p>
+                </div>
+            </div>
+        </div>`;
+            });
+
+            document.getElementById("product-list").innerHTML = html;
+        }
+
+        function openProductModal(id) {
+            let product = productsData.find(p => p.id == id);
+            if (!product) return;
+
+            selectedProductId = id;
+            currentStock = parseInt(product.stock || 0);
+
+            document.getElementById("modalTitle").innerText = product.name;
+            document.getElementById("modalImage").src = product.image;
+            document.getElementById("modalPrice").innerText =
+                "฿" + Number(product.price).toLocaleString();
+            document.getElementById("modalDetail").innerText =
+                product.detail || "ไม่มีรายละเอียดสินค้า";
+
+            document.getElementById("modalStock").innerText = currentStock;
+
+            document.getElementById("buyQty").value = 1;
+
+
+            if (currentStock <= 0) {
+                document.getElementById("addCartBtn").disabled = true;
+                document.getElementById("addCartBtn").innerText = "สินค้าหมด";
+            } else {
+                document.getElementById("addCartBtn").disabled = false;
+                document.getElementById("addCartBtn").innerHTML =
+                    '<i class="bi bi-cart-plus"></i> เพิ่มลงตะกร้า';
+            }
+
+            let modal = new bootstrap.Modal(document.getElementById("productModal"));
+            modal.show();
+        }
+        function increaseQty() {
+            let qtyInput = document.getElementById("buyQty");
+            let qty = parseInt(qtyInput.value);
+
+            if (qty < currentStock) {
+                qtyInput.value = qty + 1;
+            }
+        }
+
+        function decreaseQty() {
+            let qtyInput = document.getElementById("buyQty");
+            let qty = parseInt(qtyInput.value);
+
+            if (qty > 1) {
+                qtyInput.value = qty - 1;
+            }
+        }
+
+
+        function addToCartFromModal() {
+            if (!selectedProductId) return;
+
+            let qty = parseInt(document.getElementById("buyQty").value);
+
+            let product = productsData.find(p => p.id == selectedProductId);
+            if (!product) return;
+
+            if (qty > currentStock) {
+                alert("เกินสต๊อก");
+                return;
+            }
+
+            let cart = getCart();
+            let item = cart.find(p => p.id == selectedProductId);
+
+            if (item) {
+                if (item.qty + qty > currentStock) {
+                    alert("จำนวนรวมเกินสต๊อก");
+                    return;
+                }
+                item.qty += qty;
+            } else {
+                cart.push({ ...product, qty: qty });
+            }
+
+            saveCart(cart);
+
+            alert("เพิ่มสินค้าแล้ว");
+        }
+
+
+        function searchProducts() {
+            const keyword = document.getElementById("searchInput").value.toLowerCase();
+
+            const filtered = productsData.filter(product =>
+                product.name.toLowerCase().includes(keyword) ||
+                (product.detail && product.detail.toLowerCase().includes(keyword))
+            );
+
+            renderProducts(filtered);
+        }
+
+
+        function getCart() {
+            return JSON.parse(localStorage.getItem("cart")) || [];
+        }
+
+        function saveCart(cart) {
+            localStorage.setItem("cart", JSON.stringify(cart));
+            updateCartCount();
+            renderCart();
+        }
+
+        function addToCart(id) {
+            let cart = getCart();
+            let item = cart.find(p => p.id == id);
+
+            if (item) {
+                item.qty++;
+            } else {
+                let product = productsData.find(p => p.id == id);
+                cart.push({ ...product, qty: 1 });
+            }
+
+            saveCart(cart);
+        }
+
+        function updateCartCount() {
+            let cart = getCart();
+            let totalQty = cart.reduce((sum, p) => sum + p.qty, 0);
+            document.getElementById("cart-count").innerText = totalQty;
+        }
+
+        function renderCart() {
+            let cart = getCart();
+            let html = "";
+            let total = 0;
+
+            cart.forEach(item => {
+                total += item.price * item.qty;
+                html += `
+        <div class="mb-3 border-bottom pb-2">
+            <strong>${item.name}</strong><br>
+            ฿${Number(item.price).toLocaleString()} x ${item.qty}
+        </div>`;
+            });
+
+            document.getElementById("cart-items").innerHTML =
+                html || "ยังไม่มีสินค้าในตะกร้า";
+
+            document.getElementById("cart-total").innerText =
+                "฿" + total.toLocaleString();
+        }
+
+        function clearCart() {
+            localStorage.removeItem("cart");
+            updateCartCount();
+            renderCart();
+        }
+
+        function goCheckout() {
+            let cart = getCart();
+            if (cart.length === 0) {
+                alert("ยังไม่มีสินค้าในตะกร้า");
+                return;
+            }
+            window.location.href = "checkout.html";
+        }
+
+        window.onload = function () {
+            updateCartCount();
+            renderCart();
+        }
+    </script>
+
+</body>
+
+</html>

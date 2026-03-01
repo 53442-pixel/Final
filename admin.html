@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <title>จัดการสินค้า</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+
+body{
+    background:linear-gradient(135deg,#020617,#000000,#020617);
+    color:#e5e7eb;
+    font-family:'Segoe UI',sans-serif;
+}
+
+/* CONTAINER */
+.container{
+    background:#020617;
+    padding:40px;
+    border-radius:16px;
+    border:1px solid rgba(0,255,140,0.25);
+    box-shadow:0 0 40px rgba(0,255,140,0.12);
+}
+
+/* TITLE */
+h2{
+    color:#00ff8c;
+    font-weight:800;
+    letter-spacing:1px;
+}
+
+/* BUTTON BASE */
+.btn{
+    border-radius:10px;
+    font-weight:600;
+    padding:8px 18px;
+    border:none;
+    transition:0.25s;
+}
+
+/* ADD BUTTON */
+.btn-success{
+    background:linear-gradient(90deg,#00ff8c,#00c853);
+    color:#020617;
+}
+
+.btn-success:hover{
+    background:linear-gradient(90deg,#00ffa6,#00e676);
+    transform:scale(1.05);
+}
+
+/* SAVE BUTTON */
+.btn-primary{
+    background:linear-gradient(90deg,#00c853,#00ff8c);
+    color:#020617;
+}
+
+.btn-primary:hover{
+    background:linear-gradient(90deg,#00e676,#00ffa6);
+}
+
+/* EDIT BUTTON */
+.btn-warning{
+    background:linear-gradient(90deg,#ffc107,#ff9800);
+    color:#020617;
+}
+
+.btn-warning:hover{
+    transform:scale(1.05);
+}
+
+/* DELETE BUTTON */
+.btn-danger{
+    background:linear-gradient(90deg,#ff1744,#ff5252);
+}
+
+.btn-danger:hover{
+    transform:scale(1.05);
+}
+
+/* BACK BUTTON */
+.btn-secondary{
+    background:#020617;
+    border:1px solid #00ff8c;
+    color:#00ff8c;
+}
+
+.btn-secondary:hover{
+    background:#00ff8c;
+    color:#020617;
+}
+
+/* TABLE */
+.table{
+    background:#020617;
+    border-radius:12px;
+    overflow:hidden;
+    border:1px solid rgba(0,255,140,0.25);
+    color:white;
+}
+
+.table th{
+    background:#000000;
+    color:#00ff8c;
+    font-weight:700;
+    border-bottom:1px solid rgba(0,255,140,0.3);
+}
+
+.table td{
+    vertical-align:middle;
+    border-color:rgba(0,255,140,0.15);
+}
+
+.table tr:hover{
+    background:rgba(0,255,140,0.05);
+}
+
+/* IMAGE */
+.table img{
+    border-radius:8px;
+    border:1px solid rgba(0,255,140,0.4);
+}
+
+/* MODAL */
+.modal-content{
+    background:#020617;
+    border-radius:14px;
+    border:1px solid rgba(0,255,140,0.3);
+    color:white;
+}
+
+.modal-header{
+    border-bottom:1px solid rgba(0,255,140,0.3);
+}
+
+.modal-footer{
+    border-top:1px solid rgba(0,255,140,0.3);
+}
+
+/* INPUT */
+.form-control{
+    background:#000000;
+    border:1px solid rgba(0,255,140,0.3);
+    color:white;
+    border-radius:8px;
+}
+
+.form-control:focus{
+    background:#000000;
+    border-color:#00ff8c;
+    box-shadow:0 0 10px rgba(0,255,140,0.4);
+    color:white;
+}
+
+/* LABEL */
+.form-label{
+    color:#00ff8c;
+    font-weight:600;
+}
+</style>
+</head>
+
+<body class="bg-light">
+
+    <div class="container mt-5">
+        <h2 class="mb-4">จัดการสินค้า</h2>
+
+        <a href="products.html" class="btn btn-secondary mb-3">← กลับหน้าสินค้า</a>
+
+
+        <button class="btn btn-success mb-3" onclick="openAddModal()">
+            + เพิ่มสินค้าใหม่
+        </button>
+
+        <div id="admin-product-list"></div>
+
+
+        <div class="modal fade" id="editModal" tabindex="-1">
+            <div class="modal-dialog">
+                <div class="modal-content">
+
+                    <div class="modal-header">
+                        <h5 class="modal-title">แก้ไขสินค้า</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+
+                    <div class="modal-body">
+                        <input type="hidden" id="editId">
+
+                        <div class="mb-3">
+                            <label class="form-label">ชื่อสินค้า</label>
+                            <input type="text" id="editName" class="form-control">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">ราคา</label>
+                            <input type="number" id="editPrice" class="form-control">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">จำนวนในสต๊อก</label>
+                            <input type="number" id="editStock" class="form-control">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">รายละเอียดสินค้า</label>
+                            <textarea id="editDetail" class="form-control"></textarea>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">ลิงก์รูปภาพ</label>
+                            <input type="text" id="editImage" class="form-control">
+                        </div>
+                    </div>
+
+                    <div class="modal-footer">
+                        <button class="btn btn-secondary" data-bs-dismiss="modal">ยกเลิก</button>
+                        <button class="btn btn-primary" onclick="saveEdit()">บันทึก</button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+
+        <div class="modal fade" id="addModal" tabindex="-1">
+            <div class="modal-dialog">
+                <div class="modal-content">
+
+                    <div class="modal-header">
+                        <h5 class="modal-title">เพิ่มสินค้าใหม่</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+
+                    <div class="modal-body">
+
+                        <div class="mb-3">
+                            <label class="form-label">ชื่อสินค้า</label>
+                            <input type="text" id="addName" class="form-control">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">ราคา</label>
+                            <input type="number" id="addPrice" class="form-control">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">จำนวนในสต๊อก</label>
+                            <input type="number" id="addStock" class="form-control">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">รายละเอียดสินค้า</label>
+                            <textarea id="addDetail" class="form-control"></textarea>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">ลิงก์รูปภาพ</label>
+                            <input type="text" id="addImage" class="form-control" placeholder="ใส่ URL รูปภาพ">
+                        </div>
+                    </div>
+
+                    <div class="modal-footer">
+                        <button class="btn btn-secondary" data-bs-dismiss="modal">ยกเลิก</button>
+                        <button class="btn btn-success" onclick="saveAdd()">เพิ่มสินค้า</button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        const API = "http://localhost/SHOP/api.php";
+        let productsData = [];
+
+        function loadProducts() {
+            fetch(API)
+                .then(res => res.json())
+                .then(data => {
+
+                    productsData = data;
+
+                    let html = "<table class='table table-bordered'>";
+                    html += `
+                        <tr>
+                            <th>ID</th>
+                            <th>ชื่อสินค้า</th>
+                            <th>ราคา</th>
+                            <th>สต๊อก</th>
+                            <th>รูป</th>
+                            <th>จัดการ</th>
+                        </tr>
+                    `;
+
+                    data.forEach(p => {
+                        html += `
+                            <tr>
+                                <td>${p.id}</td>
+                                <td>${p.name}</td>
+                                <td>${p.price}</td>
+                                <td>${p.stock}</td>
+                                <td><img src="${p.image}" width="60"></td>
+                                <td>
+                                    <button class="btn btn-sm btn-warning"
+                                        onclick="openEditModal(${p.id})">
+                                        แก้ไข
+                                    </button>
+
+                                    <button class="btn btn-sm btn-danger"
+                                        onclick="deleteProduct(${p.id})">
+                                        ลบ
+                                    </button>
+                                </td>
+                            </tr>
+                        `;
+                    });
+
+                    html += "</table>";
+                    document.getElementById("admin-product-list").innerHTML = html;
+                });
+        }
+
+        function deleteProduct(id) {
+            if (!confirm("ยืนยันการลบสินค้า?")) return;
+
+            fetch(API + "?delete=" + id)
+                .then(res => res.json())
+                .then(() => loadProducts());
+        }
+
+        function openEditModal(id) {
+            let product = productsData.find(p => p.id == id);
+            if (!product) return;
+
+            editId.value = product.id;
+            editName.value = product.name;
+            editPrice.value = product.price;
+            editStock.value = product.stock;
+            editDetail.value = product.detail || "";
+            editImage.value = product.image || "";
+
+            new bootstrap.Modal(document.getElementById("editModal")).show();
+        }
+
+        function saveEdit() {
+            let formData = new FormData();
+            formData.append("update", 1);
+            formData.append("id", editId.value);
+            formData.append("name", editName.value);
+            formData.append("price", editPrice.value);
+            formData.append("stock", editStock.value);
+            formData.append("detail", editDetail.value);
+            formData.append("image", editImage.value);
+
+            fetch(API, { method: "POST", body: formData })
+                .then(res => res.json())
+                .then(() => {
+                    bootstrap.Modal.getInstance(editModal).hide();
+                    loadProducts();
+                });
+        }
+
+        function openAddModal() {
+            addName.value = "";
+            addPrice.value = "";
+            addStock.value = "";
+            addDetail.value = "";
+
+            new bootstrap.Modal(document.getElementById("addModal")).show();
+        }
+
+        function saveAdd() {
+
+            let formData = new FormData();
+            formData.append("add", 1);
+            formData.append("name", addName.value);
+            formData.append("price", addPrice.value);
+            formData.append("stock", addStock.value);
+            formData.append("detail", addDetail.value);
+            formData.append("image", addImage.value);
+
+            fetch(API, {
+                method: "POST",
+                body: formData
+            })
+                .then(res => res.json())
+                .then(() => {
+                    bootstrap.Modal.getInstance(document.getElementById("addModal")).hide();
+                    loadProducts();
+                });
+        }
+        window.onload = loadProducts;
+    </script>
+
+</body>
+
+</html>
